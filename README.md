@@ -235,48 +235,84 @@ Routes are generated from files under `src/routes/`. See [src/routes/README.md](
 
 ## Getting Started
 
+These steps run the code on a Windows PC in Claude Code while keeping the existing Lovable Cloud backend. No database or account migration is needed.
+
 ### Prerequisites
 
-- Node.js (use a current LTS release)
-- npm
-- A Supabase project with the required database schema, authentication, and storage configured
+- Git for Windows
+- A current Node.js LTS release, including npm
+- Claude Code
+- Access to this GitHub repository
 
-### Installation
+### 1. Clone and install
 
-```sh
+Open PowerShell in the folder where you keep development projects:
+
+```powershell
 git clone https://github.com/Mthoko001/GrowMeOnline.git
 cd GrowMeOnline
 npm install
 ```
 
-Create a local `.env` file and provide the values for your Supabase project:
+Open the `GrowMeOnline` folder in Claude Code.
 
-```dotenv
-SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-# Optional: enables AI-assisted business-description improvement (server-side)
-GEMINI_API_KEY=your-gemini-api-key
+### 2. Configure the local environment
+
+Create your private local configuration from the template:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-The client and server integrations use the Supabase URL and publishable key. Server-side integrations (AI description improvement, Chatwoot forwarding, Yoco payment confirmation) read their credentials from server-side environment variables only — never from the browser. Depending on the features and deployment environment you enable, additional server-side settings may be required (for example `SUPABASE_SERVICE_ROLE_KEY`, `CHATWOOT_API_TOKEN`, `YOCO_SECRET_KEY`, or `LOVABLE_CRON_SECRET`). Set those only in a trusted server environment. **Never expose service-role keys or other server secrets to the browser or commit them to source control.**
+Ask Claude Code to fill in `.env` using the existing backend connection settings. For the current backend, the public fallback values in `vite.config.ts` can supply both the matching server entries and the `VITE_` entries. Do not invent credentials or commit `.env`; Git already ignores it.
 
-Start the development server:
+The required entries are:
 
-```sh
+```dotenv
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+VITE_SUPABASE_PROJECT_ID=
+```
+
+The Chatwoot and Yoco entries in `.env.example` are optional. Configure them only when you have those services' own credentials and need to test their integrations locally. Private integration values must remain unprefixed and server-only; never place them in `VITE_` variables.
+
+### 3. Start the app
+
+```powershell
 npm run dev
 ```
 
+Open the local address printed in the terminal. Stop the server with `Ctrl+C` when finished.
+
+### Local sign-in
+
+Email confirmation and Google sign-in must be allowed to return to the local app. Add the following callback to the backend's allowed authentication redirect URLs, replacing the origin with the exact address printed by `npm run dev`:
+
+```text
+http://localhost:YOUR_PORT/auth/callback
+```
+
+Keep all existing preview and production callback entries. On Lovable Cloud, ask the Lovable project to allow the exact local callback URL; no authentication code changes are required.
+
+### Local limitations and safety
+
+- The local app uses the existing live backend. Writes affect real marketplace data, so use test accounts and test records.
+- Managed Lovable AI and email credentials cannot be exported for local server code. Test AI description suggestions and managed email delivery in Lovable Preview or the published app.
+- Some privileged server operations depend on credentials available only in the managed environment. The unavailable privileged backend key is not required for the setup template and should not be requested or fabricated.
+- Without optional Chatwoot or Yoco credentials, their corresponding integration calls are unavailable locally. Other pages and ordinary account flows can still be developed.
+
 ## Available Scripts
 
-| Command             | Description                          |
-| ------------------- | ------------------------------------ |
-| `npm run dev`       | Start the local development server   |
-| `npm run build`     | Create a production build            |
-| `npm run build:dev` | Create a development-mode build      |
-| `npm run preview`   | Preview the production build locally |
-| `npm run lint`      | Run ESLint                           |
+| Command                    | Description                          |
+| -------------------------- | ------------------------------------ |
+| `npm run dev`              | Start the local development server   |
+| `npm run build`            | Create a production build            |
+| `npm run build:dev`        | Create a development-mode build      |
+| `npm run preview`          | Preview the production build locally |
+| `npm run lint`             | Run ESLint                           |
+| `npx vitest run`           | Run the existing automated tests     |
 
 ## Supabase Data
 
@@ -288,8 +324,18 @@ Configure and secure the Supabase project independently of the frontend. In part
 
 1. Create a focused feature branch.
 2. Make and verify the change locally.
-3. Run `npm run lint` and `npm run build` when appropriate.
-4. Open a pull request describing the change and any required Supabase configuration or migration.
+3. Run `npx vitest run`, `npm run lint`, and `npm run build` when appropriate.
+4. Commit only the intended source files; never commit `.env`.
+5. Push the branch and open a pull request into `main`, describing the change and any required backend configuration or migration.
+
+```powershell
+git checkout -b feature/my-change
+git add .
+git commit -m "Describe your change"
+git push origin feature/my-change
+```
+
+Before running `git add .`, check `git status` and exclude any unintended files. Open the pull request on GitHub after the branch is pushed.
 
 ---
 

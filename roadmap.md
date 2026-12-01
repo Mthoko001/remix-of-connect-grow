@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Prepare Windows local development for Claude Code: safe environment template, setup guide, and verification
+
 - [x] Update Uzoefu’s description, existing offerings and photos from its adventure activity page; verify the public profile
 
 - [x] Public blog: read-only published posts, four sample articles, list and post pages, SEO, navigation, homepage cards, and verification
