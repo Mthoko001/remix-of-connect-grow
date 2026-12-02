@@ -24,6 +24,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_account_id: string
           created_at?: string
@@ -59,6 +60,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           blog_post_id?: never
@@ -98,6 +100,7 @@ export type Database = {
           parent_category_id: number | null
           slug: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: never
           created_at?: string
@@ -134,6 +137,7 @@ export type Database = {
           phone: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           contact_message_id?: never
           date_created?: string
@@ -175,6 +179,7 @@ export type Database = {
           subject: string | null
           supplier_account_id: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           chatwoot_conversation_id?: number | null
@@ -237,6 +242,7 @@ export type Database = {
           new_status: string | null
           original_status: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_account_id?: string | null
@@ -271,7 +277,7 @@ export type Database = {
       }
       tb_package: {
         Row: {
-          benefits: Json
+          benefits: NonNullable<Json>
           created_by: string | null
           date_created: string
           date_updated: string
@@ -285,8 +291,9 @@ export type Database = {
           sort_order: number
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          benefits?: Json
+          benefits?: NonNullable<Json>
           created_by?: string | null
           date_created?: string
           date_updated?: string
@@ -301,7 +308,7 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
-          benefits?: Json
+          benefits?: NonNullable<Json>
           created_by?: string | null
           date_created?: string
           date_updated?: string
@@ -325,6 +332,7 @@ export type Database = {
           viewer_account_id: string | null
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           profile_view_id?: never
           supplier_account_id: string
@@ -367,6 +375,7 @@ export type Database = {
           supplier_account_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -431,6 +440,7 @@ export type Database = {
           terms_version: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -471,19 +481,19 @@ export type Database = {
           cover_image: string | null
           date_created: string
           date_updated: string
-          faq: Json
+          faq: NonNullable<Json>
           is_product_seller: boolean
           is_service_provider: boolean
           notes: string | null
           opening_time: string
           other_service: string | null
           postal_code: string | null
-          product_images: Json
+          product_images: NonNullable<Json>
           products_offered: string[]
           province: string | null
           rejection_reason: string | null
           service_categories: string[]
-          social_media_links: Json
+          social_media_links: NonNullable<Json>
           status: string
           street_address: string | null
           suburb: string | null
@@ -492,6 +502,7 @@ export type Database = {
           updated_by: string | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_description?: string | null
@@ -505,19 +516,19 @@ export type Database = {
           cover_image?: string | null
           date_created?: string
           date_updated?: string
-          faq?: Json
+          faq?: NonNullable<Json>
           is_product_seller?: boolean
           is_service_provider?: boolean
           notes?: string | null
           opening_time?: string
           other_service?: string | null
           postal_code?: string | null
-          product_images?: Json
+          product_images?: NonNullable<Json>
           products_offered?: string[]
           province?: string | null
           rejection_reason?: string | null
           service_categories?: string[]
-          social_media_links?: Json
+          social_media_links?: NonNullable<Json>
           status?: string
           street_address?: string | null
           suburb?: string | null
@@ -539,19 +550,19 @@ export type Database = {
           cover_image?: string | null
           date_created?: string
           date_updated?: string
-          faq?: Json
+          faq?: NonNullable<Json>
           is_product_seller?: boolean
           is_service_provider?: boolean
           notes?: string | null
           opening_time?: string
           other_service?: string | null
           postal_code?: string | null
-          product_images?: Json
+          product_images?: NonNullable<Json>
           products_offered?: string[]
           province?: string | null
           rejection_reason?: string | null
           service_categories?: string[]
-          social_media_links?: Json
+          social_media_links?: NonNullable<Json>
           status?: string
           street_address?: string | null
           suburb?: string | null
@@ -603,6 +614,7 @@ export type Database = {
           supplier_profile_id: number | null
           website_url: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "tb_supplier_profile_supplier_account_id_fkey"
@@ -620,7 +632,7 @@ export type Database = {
         Returns: undefined
       }
       admin_category_supplier_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category_id: number
           live_count: number
@@ -639,7 +651,7 @@ export type Database = {
         Returns: undefined
       }
       admin_lead_kpis: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           pending_review: number
           qualified: number
@@ -648,7 +660,7 @@ export type Database = {
         }[]
       }
       admin_supplier_monetization: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           has_active_subscription: boolean
           monetization_status: string
@@ -671,7 +683,7 @@ export type Database = {
         Returns: boolean
       }
       get_my_lead_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           free_limit: number
           has_active_subscription: boolean
@@ -680,7 +692,7 @@ export type Database = {
         }[]
       }
       get_my_lead_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           closed: number
           in_progress: number
@@ -689,7 +701,7 @@ export type Database = {
         }[]
       }
       get_my_profile_view_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           daily: Json
           total_views: number
